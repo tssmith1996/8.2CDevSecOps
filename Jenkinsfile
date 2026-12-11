@@ -4,7 +4,7 @@ pipeline {
   stages {
     stage('Checkout') {
       steps {
-        git branch: 'main', url: 'https://github.com/tssmith1996/8.2CDevSecOps.git'
+        git branch: 'main', url: 'https://github.com/tssmith1996-pmg/8.2CDevSecOps.git'
       }
     }
 
