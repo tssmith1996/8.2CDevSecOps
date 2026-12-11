@@ -31,6 +31,20 @@ pipeline {
       steps {
         sh 'npm audit || true' // This will show known CVEs in the output
       }
+      post {
+        success{
+            echo "========Audit executed successfully========"
+            mail to: "s223512028@deakin.edu.au",
+                subject: "Audit: Successful",
+                body: "Audit was successful"
+        }
+        failure{
+            echo "========Audit execution failed========"
+            mail to: "s223512028@deakin.edu.au",
+                subject: "Audit: Failure",
+                body: "Audit was not successful"
+        }
+      }
     }
 
   }
