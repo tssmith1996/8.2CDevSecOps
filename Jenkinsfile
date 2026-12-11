@@ -21,6 +21,23 @@ pipeline {
       steps {
         sh 'npm test || true' // Allows pipeline to continue despite test failures
       }
+      post {
+        success{
+            echo "========Tests executed successfully========"
+            mail to: "s223512028@deakin.edu.au",
+                subject: "Tests: Successful",
+                body: "Tests were successful",
+                attachLog: true
+
+        }
+        failure{
+            echo "========Test execution failed========"
+            mail to: "s223512028@deakin.edu.au",
+                subject: "Tests: Failure",
+                body: "Tests were not successful",
+                attachLog: true
+        }
+      }
     }
 
     stage('Generate Coverage Report') {
@@ -39,13 +56,16 @@ pipeline {
             echo "========Audit executed successfully========"
             mail to: "s223512028@deakin.edu.au",
                 subject: "Audit: Successful",
-                body: "Audit was successful"
+                body: "Audit was successful",
+                attachLog: true
+
         }
         failure{
             echo "========Audit execution failed========"
             mail to: "s223512028@deakin.edu.au",
                 subject: "Audit: Failure",
-                body: "Audit was not successful"
+                body: "Audit was not successful",
+                attachLog: true
         }
       }
     }
