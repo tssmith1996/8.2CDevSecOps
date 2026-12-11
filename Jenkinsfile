@@ -24,18 +24,21 @@ pipeline {
       post {
         success{
             echo "========Tests executed successfully========"
-            mail to: "s223512028@deakin.edu.au",
+            emailext (
+                to: "s223512028@deakin.edu.au",
                 subject: "Test ${currentBuild.currentResult}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: "See attached log, or view it at ${env.BUILD_URL}console",
                 attachLog: true
-
+            )
         }
         failure{
             echo "========Test execution failed========"
-            mail to: "s223512028@deakin.edu.au",
+            emailext (
+                to: "s223512028@deakin.edu.au",
                 subject: "Test ${currentBuild.currentResult}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: "See attached log, or view it at ${env.BUILD_URL}console",
                 attachLog: true
+            )
         }
       }
     }
@@ -54,18 +57,21 @@ pipeline {
       post {
         success{
             echo "========Audit executed successfully========"
-            mail to: "s223512028@deakin.edu.au",
+            emailext (
+                to: "s223512028@deakin.edu.au",
                 subject: "Security Scan ${currentBuild.currentResult}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: "See attached log, or view it at ${env.BUILD_URL}console",
                 attachLog: true
-
+            )
         }
         failure{
             echo "========Audit execution failed========"
-            mail to: "s223512028@deakin.edu.au",
+            emailext (
+                to: "s223512028@deakin.edu.au",
                 subject: "Security Scan ${currentBuild.currentResult}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                 body: "See attached log, or view it at ${env.BUILD_URL}console",
                 attachLog: true
+            )
         }
       }
     }
